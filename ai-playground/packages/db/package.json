@@ -1,0 +1,36 @@
+{
+  "name": "@ai-playground/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./schema": {
+      "import": "./dist/schema.js",
+      "types": "./dist/schema.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/schema.ts --format esm --dts",
+    "generate": "drizzle-kit generate",
+    "migrate": "drizzle-kit migrate",
+    "push": "drizzle-kit push",
+    "studio": "drizzle-kit studio",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.1",
+    "drizzle-orm": "^0.36.0"
+  },
+  "devDependencies": {
+    "@ai-playground/config-typescript": "workspace:*",
+    "drizzle-kit": "^0.28.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.3.0"
+  }
+}
